@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stuffed Animal Life Hotel</title>
+<!-- The whole hotel site in one file. Made by make-single-file.py; do not edit by hand. -->
+<style>
+:root {
+  --bg: #f7f3ec;
+  --surface: #ffffff;
+  --ink: #1f2a2e;
+  --muted: #5d6a6e;
+  --line: #e4dccf;
+  --green: #1f3d36;
+  --green-deep: #142a25;
+  --gold: #b8904f;
+  --gold-dark: #9a7537;
+  --danger: #a33a2a;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(31, 42, 46, 0.08);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--green);
+  color: #fff;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover { background: var(--green-deep); }
+.btn:active { transform: translateY(1px); }
+
+.btn-gold { background: var(--gold); }
+.btn-gold:hover { background: var(--gold-dark); }
+
+.btn-small { padding: 0.5rem 1.1rem; font-size: 0.9rem; }
+.btn-block { display: block; width: 100%; text-align: center; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid currentColor;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn-ghost:hover { background: rgba(163, 58, 42, 0.08); }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 4vw, 3rem);
+  background: rgba(247, 243, 236, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.brand span { color: var(--gold); }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.site-nav a:not(.btn) {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.site-nav a:not(.btn):hover { color: var(--gold-dark); }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(184, 144, 79, 0.35), transparent 45%),
+    linear-gradient(135deg, var(--green-deep), var(--green) 60%, #2c5a4f);
+  color: #fff;
+  padding: clamp(4rem, 12vw, 8rem) clamp(1rem, 4vw, 3rem);
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  max-width: 14ch;
+}
+
+.hero-text {
+  max-width: 46ch;
+  margin: 1.2rem 0 2rem;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: clamp(3rem, 8vw, 5.5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.section-alt {
+  background: #efe9de;
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  max-width: 1100px;
+  margin: 0 auto 2.2rem;
+}
+
+.section-head h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+
+.section-text {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+/* ---------- Rooms ---------- */
+
+.room-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.room-art {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 1rem 1.2rem;
+  color: #fff;
+}
+
+.room-art .room-number {
+  font-family: var(--serif);
+  font-size: 4.5rem;
+  line-height: 0.8;
+  opacity: 0.35;
+}
+
+.room-art .room-stars {
+  letter-spacing: 0.2em;
+  font-size: 0.95rem;
+}
+
+/* Each room gets a richer colour as it gets more luxurious */
+.tier-1 .room-art { background: linear-gradient(135deg, #8a9a9c, #6c7f82); }
+.tier-2 .room-art { background: linear-gradient(135deg, #5f8f86, #3f6f66); }
+.tier-3 .room-art { background: linear-gradient(135deg, #2f6257, #1f3d36); }
+.tier-4 .room-art { background: linear-gradient(135deg, #34495e, #1d2b3a); }
+.tier-5 .room-art {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(255, 226, 170, 0.55), transparent 50%),
+    linear-gradient(135deg, #b8904f, #6f5226);
+}
+
+.room-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.3rem 1.3rem 1.4rem;
+}
+
+.room-tier {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 600;
+}
+
+.room-body h3 {
+  font-size: 1.5rem;
+  margin: 0.2rem 0 0.5rem;
+}
+
+.room-desc { color: var(--muted); }
+
+.room-features {
+  list-style: none;
+  margin: 0.9rem 0 1.2rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.room-features li {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.room-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.room-price strong {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+}
+
+.room-price span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- Your bookings ---------- */
+
+.booking-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.empty-note { color: var(--muted); }
+
+.booking-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 1.5rem;
+  align-items: start;
+}
+
+.booking-item h3 { font-size: 1.25rem; }
+
+.booking-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-top: 0.25rem;
+}
+
+.booking-guests {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.booking-side { text-align: right; }
+
+.booking-total {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+  background: var(--green-deep);
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.staff-link { margin-top: 0.5rem; font-size: 0.82rem; }
+.staff-link a { color: rgba(255, 255, 255, 0.55); }
+.staff-link a:hover { color: #fff; }
+
+/* ---------- Booking dialog ---------- */
+
+.booking-dialog {
+  width: min(540px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  /* On phones the browser's own bars cover part of the screen; dvh allows for them. */
+  max-height: calc(100dvh - 2rem);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  overflow-y: auto;
+}
+
+.booking-dialog::backdrop {
+  background: rgba(20, 42, 37, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.dialog-head h3 { font-size: 1.6rem; }
+
+.icon-btn {
+  border: 0;
+  background: transparent;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0 0.3rem;
+  border-radius: 6px;
+  /* Big enough to tap with a finger. */
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.icon-btn:hover { color: var(--ink); }
+
+.field {
+  display: block;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.field > span,
+.names legend {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.field-row {
+  display: flex;
+  gap: 1rem;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cfc6b6;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+input.invalid { border-color: var(--danger); }
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.stepper button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid #cfc6b6;
+  background: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.stepper button:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-dark); }
+.stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.stepper output {
+  min-width: 2ch;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.stepper small { color: var(--muted); }
+
+.names {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+#name-fields {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.price-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.price-line {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.price-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
+.price-total strong {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: 0.92rem;
+  margin-bottom: 0.9rem;
+}
+
+.confirm-ref {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.confirm-ref strong {
+  color: var(--ink);
+  letter-spacing: 0.06em;
+}
+
+.confirm-details {
+  margin: 0 0 1.4rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.55rem 1.2rem;
+}
+
+.confirm-details dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.confirm-details dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.confirm-details dd.total {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.confirm-details ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+/* ---------- Pass with barcode ---------- */
+
+.pass {
+  border: 1px dashed #cfc6b6;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.3rem;
+  text-align: center;
+  background: var(--bg);
+}
+
+.pass-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+/* Always pure black on pure white, so a scanner can read it. */
+.pass-barcode {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.7rem 0;
+}
+
+.pass-barcode svg {
+  display: block;
+  width: 100%;
+  height: 84px;
+  fill: #000;
+}
+
+.pass-code {
+  margin-top: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+.pass-help {
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.booking-state {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.booking-state.in { background: #e3f1e9; color: #24624a; }
+.booking-state.out { background: #ebe7df; color: var(--muted); }
+
+.booking-problem.info { color: var(--muted); }
+
+.booking-problem {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--danger);
+  max-width: 28ch;
+  margin-left: auto;
+}
+
+/* ---------- Front desk page ---------- */
+
+.desk {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) 1rem;
+}
+
+.desk h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+
+.desk-intro {
+  color: var(--muted);
+  margin: 0.5rem 0 1.5rem;
+}
+
+.desk-form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.desk-form input {
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.desk-form input::placeholder {
+  font-family: var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.desk-result { margin-top: 1.5rem; }
+
+.desk-checking {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.spinner {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--gold);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 3s; }
+}
+
+.desk-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.desk-banner {
+  padding: 1rem 1.3rem;
+  color: #fff;
+}
+
+.desk-banner strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+
+.desk-banner.good { background: #24624a; }
+.desk-banner.warn { background: #8a6418; }
+.desk-banner.bad { background: var(--danger); }
+
+.desk-body { padding: 1.2rem 1.3rem 1.4rem; }
+.desk-body .confirm-details { margin-bottom: 1.2rem; }
+
+.desk-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Camera scanning on the front desk page */
+
+.desk-camera-row { margin-top: 0.6rem; }
+.camera-error { margin-top: 0.6rem; margin-bottom: 0; }
+
+.camera-panel { margin-top: 1rem; }
+
+.camera-view {
+  position: relative;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.camera-view video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The guide line the barcode should sit across */
+.camera-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  background: #ff4d3d;
+  box-shadow: 0 0 8px rgba(255, 77, 61, 0.9);
+}
+
+.camera-help {
+  margin: 0.6rem 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Room board on the front desk page */
+
+.desk-rooms { margin-top: 2.5rem; }
+.desk-rooms h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+.desk-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.8rem;
+}
+
+.board-room {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 6px solid #b9c2c4;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.board-room h3 {
+  display: inline;
+  font-size: 1.2rem;
+}
+
+.board-tier {
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.board-status {
+  margin-top: 0.4rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.board-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.board-room.booked { border-left-color: #c79a2e; }
+.board-room.booked .board-status { color: #8a6418; }
+
+.board-room.occupied { border-left-color: #24624a; background: #eef6f1; }
+.board-room.occupied .board-status { color: #24624a; }
+
+.btn-quiet {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #cfc6b6;
+}
+
+.btn-quiet:hover { background: var(--bg); }
+
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+[hidden] { display: none !important; }
+
+/* Tapping a button twice quickly on a phone should not zoom the page. */
+button, .btn, a { touch-action: manipulation; }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+  .site-nav a:not(.btn) { display: none; }
+  .site-nav .btn { white-space: nowrap; }
+  /* Small buttons get taller on a phone, so they are easy to tap. */
+  .btn-small { padding-block: 0.7rem; }
+  .brand { font-size: 1.1rem; }
+  .field-row { flex-direction: column; gap: 0; }
+  .booking-item { grid-template-columns: 1fr; }
+  .booking-side { text-align: left; }
+  .booking-actions { justify-content: flex-start; }
+  .booking-problem { margin-left: 0; }
+  .desk-form { flex-direction: column; }
+  .stepper small { display: none; }
+}
+
+</style>
+</head>
+<body>
+<!-- Shown only where the page cannot run, such as the quick preview in Messages. -->
+<noscript>
+<div style="max-width:34rem;margin:0 auto;padding:3rem 1.5rem;text-align:center;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#1f2a27">
+<h1 style="font-family:Georgia,serif;font-size:2rem;margin:0 0 0.5rem">Stuffed Animal Life Hotel</h1>
+<p style="font-size:1.1rem;margin:0 0 2rem;color:#5c6b66">This is only a preview. The hotel page is not open yet.</p>
+<div style="text-align:left;background:#fff;border:1px solid #e3ddd0;border-radius:14px;padding:1.4rem 1.6rem;font-size:1.05rem;line-height:1.6">
+<p style="margin:0 0 0.6rem"><strong>To open the hotel page on a Mac:</strong></p>
+<p style="margin:0 0 0.6rem">1. Click <strong>Open with Safari</strong> at the top right of this window.</p>
+<p style="margin:0">2. If you do not see that button, drag the file from Messages onto the Desktop, then double-click it there.</p>
+</div>
+<p style="margin:1.5rem 0 0;color:#5c6b66">This file cannot open on an iPhone or iPad.</p>
+</div>
+</noscript>
+<script>
+(function () {
+  var SITE = {"pages": {"guest": {"title": "Stuffed Animal Life Hotel", "body": "<header class=\"site-header\">\n    <a class=\"brand\" href=\"#top\">Stuffed Animal Life <span>Hotel<\/span><\/a>\n    <nav class=\"site-nav\" aria-label=\"Main\">\n      <a href=\"#rooms\">Rooms<\/a>\n      <a href=\"#bookings\">Your bookings<\/a>\n      <a class=\"btn btn-small\" href=\"#rooms\">Book now<\/a>\n    <\/nav>\n  <\/header>\n\n  <main id=\"top\">\n    <section class=\"hero\">\n      <div class=\"hero-inner\">\n        <p class=\"eyebrow\">Welcome to Stuffed Animal Life Hotel<\/p>\n        <h1>A room for every kind of stay<\/h1>\n        <p class=\"hero-text\">\n          Five rooms, from simple and comfortable to our most luxurious suite.\n          Pick a room, add your family, and book in a minute.\n        <\/p>\n        <a class=\"btn btn-gold\" href=\"#rooms\">See the rooms<\/a>\n      <\/div>\n    <\/section>\n\n    <section class=\"section\" id=\"rooms\">\n      <div class=\"section-head\">\n        <p class=\"eyebrow\">Our rooms<\/p>\n        <h2>Choose your room<\/h2>\n        <p class=\"section-text\">Prices are per person, per day. Up to 10 people per booking.<\/p>\n      <\/div>\n      <div class=\"room-grid\" id=\"room-grid\"><\/div>\n    <\/section>\n\n    <section class=\"section section-alt\" id=\"bookings\">\n      <div class=\"section-head\">\n        <p class=\"eyebrow\">Reservations<\/p>\n        <h2>Your bookings<\/h2>\n      <\/div>\n      <div class=\"booking-list\" id=\"booking-list\"><\/div>\n    <\/section>\n  <\/main>\n\n  <footer class=\"site-footer\">\n    <p>Stuffed Animal Life Hotel<\/p>\n    <p class=\"staff-link\"><a href=\"?page=desk\">Front desk (staff)<\/a><\/p>\n  <\/footer>\n\n  <dialog class=\"booking-dialog\" id=\"booking-dialog\" aria-labelledby=\"dialog-title\">\n    <\!-- Step 1: the booking form -->\n    <form id=\"booking-form\" novalidate>\n      <div class=\"dialog-head\">\n        <h3 id=\"dialog-title\">Book your stay<\/h3>\n        <button type=\"button\" class=\"icon-btn\" id=\"dialog-close\" aria-label=\"Close\">&times;<\/button>\n      <\/div>\n\n      <label class=\"field\">\n        <span>Room<\/span>\n        <select id=\"room-select\" name=\"room\"><\/select>\n      <\/label>\n\n      <div class=\"field-row\">\n        <label class=\"field\">\n          <span>Check-in<\/span>\n          <input type=\"date\" id=\"check-in\" name=\"checkIn\" required>\n        <\/label>\n        <label class=\"field\">\n          <span>Check-out<\/span>\n          <input type=\"date\" id=\"check-out\" name=\"checkOut\" required>\n        <\/label>\n      <\/div>\n\n      <div class=\"field\">\n        <span id=\"people-label\">Number of people<\/span>\n        <div class=\"stepper\" role=\"group\" aria-labelledby=\"people-label\">\n          <button type=\"button\" id=\"people-minus\" aria-label=\"One fewer person\">&minus;<\/button>\n          <output id=\"people-count\" aria-live=\"polite\">1<\/output>\n          <button type=\"button\" id=\"people-plus\" aria-label=\"One more person\">+<\/button>\n          <small id=\"people-hint\">Maximum 10 people<\/small>\n        <\/div>\n      <\/div>\n\n      <fieldset class=\"names\">\n        <legend>Guest names<\/legend>\n        <div id=\"name-fields\"><\/div>\n      <\/fieldset>\n\n      <div class=\"price-box\">\n        <p class=\"price-line\" id=\"price-line\"><\/p>\n        <p class=\"price-total\">Total <strong id=\"price-total\"><\/strong><\/p>\n      <\/div>\n\n      <p class=\"form-error\" id=\"form-error\" role=\"alert\" hidden><\/p>\n\n      <button type=\"submit\" class=\"btn btn-gold btn-block\">Confirm booking<\/button>\n    <\/form>\n\n    <\!-- Step 2: the confirmation shown at the end -->\n    <div id=\"booking-confirmation\" hidden>\n      <div class=\"dialog-head\">\n        <h3 id=\"confirm-title\">Booking confirmed<\/h3>\n      <\/div>\n      <p class=\"confirm-ref\">Reference <strong id=\"confirm-ref\"><\/strong><\/p>\n\n      <\!-- The pass: show this barcode at the front desk to get the keys -->\n      <div class=\"pass\" id=\"pass\">\n        <p class=\"pass-title\">Your pass<\/p>\n        <div class=\"pass-barcode\" id=\"pass-barcode\"><\/div>\n        <p class=\"pass-code\" id=\"pass-code\"><\/p>\n        <p class=\"pass-help\">Show this barcode at the front desk to collect your keys.<\/p>\n      <\/div>\n\n      <dl class=\"confirm-details\" id=\"confirm-details\"><\/dl>\n      <button type=\"button\" class=\"btn btn-gold btn-block\" id=\"confirm-done\">Done<\/button>\n    <\/div>\n  <\/dialog>", "scripts": ["rooms.js", "local-server.js", "barcode.js", "script.js"]}, "desk": {"title": "Front Desk \u00b7 Stuffed Animal Life Hotel", "body": "<header class=\"site-header\">\n    <a class=\"brand\" href=\"?page=guest\">Stuffed Animal Life <span>Hotel<\/span><\/a>\n    <nav class=\"site-nav\" aria-label=\"Main\">\n      <span>Front desk<\/span>\n    <\/nav>\n  <\/header>\n\n  <main class=\"desk\">\n    <p class=\"eyebrow\">Staff only<\/p>\n    <h1>Check in a guest<\/h1>\n    <p class=\"desk-intro\">\n      Scan the barcode on the guest's pass, or type the code printed under it.\n      A valid pass checks the guest in and opens the check-in page.\n    <\/p>\n\n    <form class=\"desk-form\" id=\"desk-form\" novalidate>\n      <input type=\"text\" id=\"desk-code\" name=\"code\" placeholder=\"Scan or type the pass code\"\n             aria-label=\"Pass code\" autocomplete=\"off\" autocapitalize=\"characters\" spellcheck=\"false\"\n             maxlength=\"40\" autofocus>\n      <button type=\"submit\" class=\"btn\" id=\"desk-check\">Check pass<\/button>\n    <\/form>\n\n    <\!-- Camera scanning: an alternative to a handheld scanner -->\n    <div class=\"desk-camera-row\">\n      <button type=\"button\" class=\"btn btn-quiet\" id=\"camera-start\">Scan with camera<\/button>\n    <\/div>\n    <p class=\"form-error camera-error\" id=\"camera-error\" role=\"alert\" hidden><\/p>\n\n    <div class=\"camera-panel\" id=\"camera-panel\" hidden>\n      <div class=\"camera-view\">\n        <video id=\"camera-video\" playsinline muted><\/video>\n        <div class=\"camera-line\" aria-hidden=\"true\"><\/div>\n      <\/div>\n      <p class=\"camera-help\">Hold the barcode level and steady so the line crosses all of its bars.<\/p>\n      <button type=\"button\" class=\"btn btn-quiet\" id=\"camera-stop\">Stop camera<\/button>\n    <\/div>\n\n    <div class=\"desk-result\" id=\"desk-result\" aria-live=\"polite\"><\/div>\n\n    <section class=\"desk-rooms\" aria-labelledby=\"board-title\">\n      <h2 id=\"board-title\">Rooms right now<\/h2>\n      <div class=\"desk-board\" id=\"desk-board\"><\/div>\n    <\/section>\n  <\/main>", "scripts": ["rooms.js", "local-server.js", "barcode.js", "desk.js"]}, "checkin": {"title": "Check-in \u00b7 Stuffed Animal Life Hotel", "body": "<header class=\"site-header\">\n    <a class=\"brand\" href=\"?page=guest\">Stuffed Animal Life <span>Hotel<\/span><\/a>\n    <nav class=\"site-nav\" aria-label=\"Main\">\n      <span>Front desk<\/span>\n    <\/nav>\n  <\/header>\n\n  <\!-- The page that opens after a pass is scanned at the front desk -->\n  <main class=\"desk\">\n    <p class=\"eyebrow\">Staff only<\/p>\n    <h1>Check-in<\/h1>\n    <div class=\"desk-result\" id=\"checkin-result\"><\/div>\n  <\/main>", "scripts": ["rooms.js", "local-server.js", "checkin.js"]}}, "scripts": {"rooms.js": "// The hotel's rooms and prices. This is the one place to change them.\n// Keep everything between the square brackets in the same shape (it is read\n// by the pages and by server.py).\nwindow.HOTEL_ROOMS = [\n  {\n    \"id\": 1,\n    \"name\": \"Room 1\",\n    \"tier\": \"Standard\",\n    \"price\": 100,\n    \"stars\": 1,\n    \"desc\": \"Simple, clean and comfortable. Everything you need for a good night, nothing extra.\",\n    \"features\": [\"Comfortable beds\", \"Private bathroom\", \"Free Wi-Fi\"]\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Room 2\",\n    \"tier\": \"Comfort\",\n    \"price\": 200,\n    \"stars\": 2,\n    \"desc\": \"A little more space and a few more comforts, with breakfast included.\",\n    \"features\": [\"More space\", \"Breakfast included\", \"Smart TV\", \"Free Wi-Fi\"]\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Room 3\",\n    \"tier\": \"Superior\",\n    \"price\": 300,\n    \"stars\": 3,\n    \"desc\": \"A bright, spacious room with its own balcony and a stocked minibar.\",\n    \"features\": [\"Balcony\", \"Minibar\", \"Breakfast included\", \"Rain shower\"]\n  },\n  {\n    \"id\": 4,\n    \"name\": \"Room 4\",\n    \"tier\": \"Deluxe\",\n    \"price\": 400,\n    \"stars\": 4,\n    \"desc\": \"A large room with a lounge area, plus breakfast, dinner and spa access.\",\n    \"features\": [\"Lounge area\", \"Breakfast and dinner\", \"Spa access\", \"Room service\"]\n  },\n  {\n    \"id\": 5,\n    \"name\": \"Room 5\",\n    \"tier\": \"Luxury Suite\",\n    \"price\": 500,\n    \"stars\": 5,\n    \"desc\": \"Our finest suite: a separate living room, a private terrace and a personal butler.\",\n    \"features\": [\"Private terrace\", \"Living room\", \"Personal butler\", \"All meals included\"]\n  }\n];\n", "local-server.js": "// Lets the hotel site run with no server at all.\n//\n// When a page is opened straight from a folder (double-clicked, so its address\n// starts with file://) there is no server.py to talk to. This file then does\n// the server's job inside the browser, following the same rules, and keeps the\n// bookings in this browser's own storage on this computer.\n//\n// When the site is opened through the server (http://...), this file does nothing.\n\n(function () {\n  // The one-file version of the site (made by make-single-file.py) never has a\n  // server, however it is opened.\n  const OFFLINE = window.location.protocol === 'file:' || window.HOTEL_SINGLE_FILE === true;\n  window.HOTEL_OFFLINE = OFFLINE;\n  if (!OFFLINE) return;\n\n  const STORAGE_KEY = 'hotelOfflineBookings';\n  const MAX_PEOPLE = 10;\n  const MAX_NAME_LENGTH = 60;\n  const MAX_STAY_DAYS = 365;\n  const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';\n  const PASS_LENGTH = 12;\n\n  // ---------- Small helpers ----------\n\n  const allRooms = () => (Array.isArray(window.HOTEL_ROOMS) ? window.HOTEL_ROOMS : []);\n\n  function loadBookings() {\n    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');\n    return Array.isArray(saved) ? saved : [];\n  }\n\n  function saveBookings(bookings) {\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));\n  }\n\n  const two = (number) => String(number).padStart(2, '0');\n  const isoDay = (date) => `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;\n  const today = () => isoDay(new Date());\n\n  function nowStamp() {\n    const now = new Date();\n    return `${isoDay(now)}T${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`;\n  }\n\n  // \"2026-12-03\" to a date, or null if it is not a real day.\n  function parseDay(value) {\n    if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return null;\n    const [y, m, d] = value.split('-').map(Number);\n    const date = new Date(y, m - 1, d);\n    return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d ? date : null;\n  }\n\n  function daysBetween(start, end) {\n    const utc = (date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());\n    return Math.round((utc(end) - utc(start)) / 86400000);\n  }\n\n  function randomText(length) {\n    const bytes = new Uint8Array(length);\n    crypto.getRandomValues(bytes);\n    return Array.from(bytes, (byte) => ALPHABET[byte % ALPHABET.length]).join('');\n  }\n\n  function cleanName(value) {\n    if (typeof value !== 'string') return '';\n    return value.replace(/[\\u0000-\\u001f\\u007f]/g, '').trim().replace(/\\s+/g, ' ');\n  }\n\n  // A booking holds its room until its check-out day, or until the front desk\n  // checks the guest out, whichever comes first.\n  const holdsRoom = (booking, day) => booking.checkOut > day && !booking.checkedOutAt;\n\n  function bookedRoomIds(bookings) {\n    const day = today();\n    return new Set(bookings.filter((booking) => holdsRoom(booking, day)).map((booking) => booking.roomId));\n  }\n\n  const good = (data, status = 200) => ({ ok: true, status, data });\n  const bad = (status, error) => ({ ok: false, status, data: { error } });\n\n  // ---------- Bookings ----------\n\n  function createBooking(data) {\n    const room = allRooms().find((candidate) => candidate.id === data.roomId);\n    if (!room) return bad(400, 'Please choose a room.');\n\n    const checkIn = parseDay(data.checkIn);\n    const checkOut = parseDay(data.checkOut);\n    if (!checkIn || !checkOut) return bad(400, 'Please choose your check-in and check-out dates.');\n    if (isoDay(checkIn) < today()) return bad(400, 'Check-in cannot be in the past.');\n    const days = daysBetween(checkIn, checkOut);\n    if (days < 1) return bad(400, 'Check-out must be after check-in.');\n    if (days > MAX_STAY_DAYS) return bad(400, `A stay can be ${MAX_STAY_DAYS} days at most.`);\n\n    if (!Array.isArray(data.guests) || data.guests.length < 1 || data.guests.length > MAX_PEOPLE) {\n      return bad(400, `A booking needs between 1 and ${MAX_PEOPLE} people.`);\n    }\n    const guests = data.guests.map(cleanName);\n    if (guests.some((name) => !name)) return bad(400, 'Please type the name of every person.');\n    if (guests.some((name) => name.length > MAX_NAME_LENGTH)) {\n      return bad(400, `Names can be ${MAX_NAME_LENGTH} letters at most.`);\n    }\n\n    const bookings = loadBookings();\n    if (bookedRoomIds(bookings).has(room.id)) return bad(409, 'Sorry, this room has just been booked.');\n\n    let ref;\n    do {\n      ref = `SAL-${randomText(6)}`;\n    } while (bookings.some((booking) => booking.ref === ref));\n    let passCode;\n    do {\n      passCode = randomText(PASS_LENGTH);\n    } while (bookings.some((booking) => booking.passCode === passCode));\n\n    const booking = {\n      ref,\n      roomId: room.id,\n      roomName: room.name,\n      roomTier: room.tier,\n      pricePerPersonPerDay: room.price,\n      checkIn: isoDay(checkIn),\n      checkOut: isoDay(checkOut),\n      days,\n      guests,\n      total: room.price * guests.length * days,\n      createdAt: nowStamp(),\n      cancelToken: randomText(32),\n      passCode,\n      checkedInAt: null,\n      checkedOutAt: null,\n    };\n    bookings.push(booking);\n    saveBookings(bookings);\n    return good({ booking }, 201);\n  }\n\n  function cancelBooking(ref, data) {\n    const bookings = loadBookings();\n    const match = bookings.find((booking) => booking.ref === ref);\n    if (!match) return bad(404, 'That booking was not found.');\n    if (typeof data.token !== 'string' || data.token !== match.cancelToken) {\n      return bad(403, 'This booking can only be cancelled by the person who made it.');\n    }\n    if (match.checkedOutAt) return bad(409, 'This stay has finished, so there is nothing to cancel.');\n    if (match.checkedInAt) return bad(409, 'This booking is checked in. Ask the front desk to check you out.');\n    saveBookings(bookings.filter((booking) => booking.ref !== ref));\n    return good({ cancelled: ref });\n  }\n\n  function bookingStatuses(data) {\n    if (!Array.isArray(data.bookings) || data.bookings.length > 50) return bad(400, 'The request could not be read.');\n    const bookings = loadBookings();\n    const statuses = {};\n    for (const item of data.bookings) {\n      if (!item || typeof item.ref !== 'string') continue;\n      const booking = bookings.find((candidate) => candidate.ref === item.ref);\n      if (!booking || item.token !== booking.cancelToken) statuses[item.ref] = 'gone';\n      else if (booking.checkedOutAt) statuses[item.ref] = 'checked_out';\n      else if (booking.checkedInAt) statuses[item.ref] = 'checked_in';\n      else statuses[item.ref] = 'booked';\n    }\n    return good({ statuses });\n  }\n\n  // ---------- Front desk ----------\n\n  function findByPass(bookings, code) {\n    const wanted = typeof code === 'string' ? code.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 40) : '';\n    return wanted ? bookings.find((booking) => booking.passCode === wanted) : undefined;\n  }\n\n  function stayStatus(booking) {\n    const day = today();\n    if (day < booking.checkIn) return 'early';\n    if (day >= booking.checkOut) return 'ended';\n    return 'valid';\n  }\n\n  // What the front desk sees. The cancel token is never included.\n  function deskView(booking) {\n    const { ref, roomName, roomTier, checkIn, checkOut, days, guests, total } = booking;\n    return {\n      ref,\n      roomName,\n      roomTier,\n      checkIn,\n      checkOut,\n      days,\n      guests,\n      total,\n      status: stayStatus(booking),\n      checkedInAt: booking.checkedInAt || null,\n      checkedOutAt: booking.checkedOutAt || null,\n    };\n  }\n\n  // Scanning a pass checks the guest in, if the stay is on today.\n  function scanPass(data) {\n    const bookings = loadBookings();\n    const match = findByPass(bookings, data.code);\n    if (!match) return bad(404, 'This is not a valid pass.');\n\n    let result = stayStatus(match);\n    if (match.checkedOutAt) {\n      result = 'checked_out';\n    } else if (match.checkedInAt) {\n      result = 'already';\n    } else if (result === 'valid') {\n      match.checkedInAt = nowStamp();\n      saveBookings(bookings);\n      result = 'checked_in';\n    }\n    return good({ result, booking: deskView(match) });\n  }\n\n  function checkOutPass(data) {\n    const bookings = loadBookings();\n    const match = findByPass(bookings, data.code);\n    if (!match) return bad(404, 'This is not a valid pass.');\n    if (match.checkedOutAt) return bad(409, 'This guest has already checked out.');\n    if (!match.checkedInAt) return bad(409, 'This guest has not checked in yet.');\n    match.checkedOutAt = nowStamp();\n    saveBookings(bookings);\n    return good({ result: 'checked_out', booking: deskView(match) });\n  }\n\n  // Every room and what is happening in it right now. No guest names.\n  function roomBoard() {\n    const day = today();\n    const bookings = loadBookings();\n    return allRooms().map((room) => {\n      const entry = { id: room.id, name: room.name, tier: room.tier, status: 'free' };\n      const booking = bookings.find((candidate) => candidate.roomId === room.id && holdsRoom(candidate, day));\n      if (booking) {\n        Object.assign(entry, {\n          status: booking.checkedInAt ? 'occupied' : 'booked',\n          guestCount: booking.guests.length,\n          checkIn: booking.checkIn,\n          checkOut: booking.checkOut,\n          checkedInAt: booking.checkedInAt || null,\n        });\n      }\n      return entry;\n    });\n  }\n\n  // ---------- The stand-in for fetch() ----------\n  // Same addresses and answers as server.py. Gives back { ok, status, data }.\n\n  window.hotelOfflineApi = async function hotelOfflineApi(path, body) {\n    try {\n      const data = body && typeof body === 'object' ? body : {};\n      const cancel = /^\\/api\\/bookings\\/([A-Za-z0-9-]{1,20})\\/cancel$/.exec(path);\n\n      if (!body && path === '/api/rooms') {\n        const booked = bookedRoomIds(loadBookings());\n        const rooms = allRooms().map((room) => ({ ...room, booked: booked.has(room.id) }));\n        return good({ rooms, maxPeople: MAX_PEOPLE });\n      }\n      if (!body && path === '/api/desk/rooms') return good({ rooms: roomBoard() });\n      if (body && path === '/api/bookings') return createBooking(data);\n      if (body && cancel) return cancelBooking(cancel[1], data);\n      if (body && path === '/api/bookings/status') return bookingStatuses(data);\n      if (body && path === '/api/desk/scan') return scanPass(data);\n      if (body && path === '/api/desk/checkout') return checkOutPass(data);\n      return bad(404, 'Not found.');\n    } catch {\n      return bad(500, 'Something went wrong. Please try again.');\n    }\n  };\n})();\n", "barcode.js": "// Barcode (Code 128) drawing and reading.\n// The guest page draws the barcode on the pass.\n// The front desk page reads it, either with a handheld scanner or a camera.\n\n// Each entry is the bar and space widths for one symbol, starting with a bar.\nconst CODE128_PATTERNS = [\n  '212222', '222122', '222221', '121223', '121322', '131222', '122213', '122312', '132212', '221213',\n  '221312', '231212', '112232', '122132', '122231', '113222', '123122', '123221', '223211', '221132',\n  '221231', '213212', '223112', '312131', '311222', '321122', '321221', '312212', '322112', '322211',\n  '212123', '212321', '232121', '111323', '131123', '131321', '112313', '132113', '132311', '211313',\n  '231113', '231311', '112133', '112331', '132131', '113123', '113321', '133121', '313121', '211331',\n  '231131', '213113', '213311', '213131', '311123', '311321', '331121', '312113', '312311', '332111',\n  '314111', '221411', '431111', '111224', '111422', '121124', '121421', '141122', '141221', '112214',\n  '112412', '122114', '122411', '142112', '142211', '241211', '221114', '413111', '241112', '134111',\n  '111242', '121142', '121241', '114212', '124112', '124211', '411212', '421112', '421211', '212141',\n  '214121', '412121', '111143', '111341', '131141', '114113', '114311', '411113', '411311', '113141',\n  '114131', '311141', '411131', '211412', '211214', '211232', '2331112',\n];\nconst CODE128_START_B = 104;\nconst CODE128_STOP = 106;\nconst BARCODE_QUIET_ZONE = 10; // blank modules a scanner needs on each side\n\n// ---------- Drawing ----------\n\n// The full list of bar and space widths for `text`, or null if it cannot be encoded.\nfunction code128Widths(text) {\n  const values = [...text].map((ch) => ch.charCodeAt(0) - 32);\n  if (!values.length || values.some((value) => value < 0 || value > 94)) return null;\n\n  const checksum = values.reduce((sum, value, i) => sum + value * (i + 1), CODE128_START_B) % 103;\n  return [CODE128_START_B, ...values, checksum, CODE128_STOP]\n    .map((value) => CODE128_PATTERNS[value])\n    .join('');\n}\n\n// Draws `text` (plain letters, digits and symbols) as a Code 128 barcode.\nfunction barcodeSvg(text) {\n  const widths = code128Widths(text);\n  if (!widths) return null;\n\n  const SVG = 'http://www.w3.org/2000/svg';\n  const svg = document.createElementNS(SVG, 'svg');\n  let x = BARCODE_QUIET_ZONE;\n\n  [...widths].forEach((digit, i) => {\n    const width = Number(digit);\n    if (i % 2 === 0) {\n      const bar = document.createElementNS(SVG, 'rect');\n      bar.setAttribute('x', x);\n      bar.setAttribute('y', 0);\n      bar.setAttribute('width', width);\n      bar.setAttribute('height', 10);\n      svg.append(bar);\n    }\n    x += width;\n  });\n\n  svg.setAttribute('viewBox', `0 0 ${x + BARCODE_QUIET_ZONE} 10`);\n  svg.setAttribute('preserveAspectRatio', 'none');\n  svg.setAttribute('shape-rendering', 'crispEdges');\n  svg.setAttribute('role', 'img');\n  svg.setAttribute('aria-label', 'Barcode for your pass');\n  return svg;\n}\n\n// \"ABCDEFGHJKLM\" is shown as \"ABCD-EFGH-JKLM\" so it is easy to read out.\nfunction prettyPassCode(code) {\n  return code.match(/.{1,4}/g).join('-');\n}\n\n// ---------- Reading (used with a camera) ----------\n// A camera frame is read one horizontal line of pixels at a time. Each line is\n// turned into runs of dark and light, and the runs are matched to the patterns.\n\n// The first six widths of every pattern, as numbers. (The stop pattern has a\n// seventh bar, which is checked separately.)\nconst CODE128_WIDTHS = CODE128_PATTERNS.map((pattern) => [...pattern.slice(0, 6)].map(Number));\n\n// How many modules of each pattern are bars (the rest are spaces).\nconst CODE128_BAR_MODULES = CODE128_WIDTHS.map((widths) => widths[0] + widths[2] + widths[4]);\n\n// In a photo, dark bars often look a little fatter or thinner than they are\n// (blur, glare, or a bar edge landing halfway across a pixel). So for every\n// pattern we ask: \"if this were the symbol, how much would its bars have\n// grown?\" That growth is taken off the bars and given back to the spaces\n// before comparing. Growth of more than three quarters of a module is not\n// believed, which also keeps one pattern from being mistaken for another.\n\n// Which symbol do the six runs starting at `pos` look like? -1 if none.\n// With `only`, just that one symbol is tested.\nfunction code128SymbolAt(runs, pos, only) {\n  if (pos + 6 > runs.length) return -1;\n\n  let total = 0;\n  for (let k = 0; k < 6; k += 1) total += runs[pos + k];\n  if (total < 9) return -1; // too small to tell bars apart\n\n  const unit = total / 11; // every symbol is 11 modules wide\n  const bars = runs[pos] + runs[pos + 2] + runs[pos + 4];\n  const first = only === undefined ? 0 : only;\n  const last = only === undefined ? CODE128_STOP : only;\n  let best = -1;\n  let bestError = Infinity;\n\n  for (let value = first; value <= last; value += 1) {\n    const pattern = CODE128_WIDTHS[value];\n    const growth = (bars - CODE128_BAR_MODULES[value] * unit) / 3;\n    if (Math.abs(growth) > unit * 0.75) continue;\n\n    let error = 0;\n    for (let k = 0; k < 6; k += 1) {\n      const corrected = runs[pos + k] + (k % 2 === 0 ? -growth : growth);\n      const difference = Math.abs(corrected / unit - pattern[k]);\n      if (difference > 0.7) {\n        error = Infinity;\n        break;\n      }\n      error += difference;\n    }\n    if (error < bestError) {\n      bestError = error;\n      best = value;\n    }\n  }\n  return bestError <= 2 ? best : -1;\n}\n\n// Looks for a complete barcode in a list of run lengths. Returns its text or null.\nfunction decodeCode128Runs(runs, firstIsDark) {\n  for (let start = firstIsDark ? 0 : 1; start + 6 < runs.length; start += 2) {\n    if (code128SymbolAt(runs, start, CODE128_START_B) !== CODE128_START_B) continue;\n\n    // A real barcode has blank space before it.\n    let startWidth = 0;\n    for (let k = 0; k < 6; k += 1) startWidth += runs[start + k];\n    if (start > 0 && runs[start - 1] < startWidth * 0.25) continue;\n\n    const values = [];\n    let pos = start + 6;\n    let finished = false;\n    while (values.length < 40) {\n      const value = code128SymbolAt(runs, pos);\n      if (value < 0) break;\n      if (value === CODE128_STOP) {\n        finished = pos + 6 < runs.length; // the stop pattern's final bar must be there\n        break;\n      }\n      values.push(value);\n      pos += 6;\n    }\n    if (!finished || values.length < 2) continue;\n\n    // The last symbol is a checksum. A misread almost never passes it.\n    const check = values.pop();\n    const sum = values.reduce((total, value, i) => total + value * (i + 1), CODE128_START_B);\n    if (sum % 103 !== check) continue;\n    if (values.some((value) => value > 94)) continue;\n\n    return String.fromCharCode(...values.map((value) => value + 32));\n  }\n  return null;\n}\n\n// Turns a line into the widths of its dark and light runs.\n// `levels[i]` is how far pixel i is above (light) or below (dark) the cut-off.\n// Where the line crosses the cut-off between two pixels, the exact crossing\n// point is worked out, so widths are measured to a fraction of a pixel. That\n// matters when a bar is only two or three pixels wide.\nfunction runsFromLevels(levels) {\n  const runs = [];\n  let lastEdge = 0;\n  for (let i = 1; i < levels.length; i += 1) {\n    const before = levels[i - 1];\n    const after = levels[i];\n    if (before < 0 !== after < 0) {\n      const edge = i - 1 + before / (before - after);\n      runs.push(edge - lastEdge);\n      lastEdge = edge;\n    }\n  }\n  runs.push(levels.length - 1 - lastEdge);\n  return runs;\n}\n\n// Reads a barcode from one line of brightness values (0 = black, 255 = white).\n// Returns the text, or null if this line does not hold a readable barcode.\nfunction decodeCode128Row(brightness) {\n  const length = brightness.length;\n  if (length < 60) return null;\n\n  let min = 255;\n  let max = 0;\n  for (let i = 0; i < length; i += 1) {\n    if (brightness[i] < min) min = brightness[i];\n    if (brightness[i] > max) max = brightness[i];\n  }\n  if (max - min < 50) return null; // no contrast, so no barcode on this line\n\n  const levels = new Float32Array(length);\n\n  // First try: one cut-off between dark and light for the whole line.\n  const middle = (min + max) / 2;\n  for (let i = 0; i < length; i += 1) levels[i] = brightness[i] - middle;\n  const text = decodeCode128Runs(runsFromLevels(levels), levels[0] < 0);\n  if (text) return text;\n\n  // Second try: compare each pixel with its neighbourhood, which copes with\n  // uneven lighting such as glare on one side of a phone screen.\n  const radius = Math.max(8, Math.floor(length / 16));\n  const sums = new Float64Array(length + 1);\n  for (let i = 0; i < length; i += 1) sums[i + 1] = sums[i] + brightness[i];\n  for (let i = 0; i < length; i += 1) {\n    const from = Math.max(0, i - radius);\n    const to = Math.min(length, i + radius + 1);\n    const average = (sums[to] - sums[from]) / (to - from);\n    levels[i] = brightness[i] - (average - 8);\n  }\n  return decodeCode128Runs(runsFromLevels(levels), levels[0] < 0);\n}\n", "script.js": "// Rooms and prices live in rooms.js.\n// Bookings are stored by the server (server.py), so a booked room\n// disappears for every visitor, not just the one who booked it.\n// Opened straight from a folder instead, local-server.js stands in for the\n// server and keeps the bookings on this computer.\n\nconst MAX_PEOPLE = 10;\nconst STORAGE_KEY = 'hotelMyBookings';\nconst REFRESH_MS = 15000;\n\n// ---------- Small helpers ----------\n\nconst $ = (id) => document.getElementById(id);\n\nconst money = new Intl.NumberFormat('en-US', {\n  style: 'currency',\n  currency: 'USD',\n  maximumFractionDigits: 0,\n});\n\nfunction el(tag, className, text) {\n  const node = document.createElement(tag);\n  if (className) node.className = className;\n  if (text !== undefined) node.textContent = text;\n  return node;\n}\n\nfunction plural(count, word) {\n  if (word === 'person') return `${count} ${count === 1 ? 'person' : 'people'}`;\n  return `${count} ${word}${count === 1 ? '' : 's'}`;\n}\n\n// Dates are handled as \"YYYY-MM-DD\" strings, the format a date input uses.\nfunction toISO(date) {\n  const y = date.getFullYear();\n  const m = String(date.getMonth() + 1).padStart(2, '0');\n  const d = String(date.getDate()).padStart(2, '0');\n  return `${y}-${m}-${d}`;\n}\n\nfunction parseISO(iso) {\n  const [y, m, d] = iso.split('-').map(Number);\n  return new Date(y, m - 1, d);\n}\n\nfunction addDays(iso, count) {\n  const date = parseISO(iso);\n  date.setDate(date.getDate() + count);\n  return toISO(date);\n}\n\nfunction daysBetween(startISO, endISO) {\n  const utc = (iso) => {\n    const [y, m, d] = iso.split('-').map(Number);\n    return Date.UTC(y, m - 1, d);\n  };\n  return Math.round((utc(endISO) - utc(startISO)) / 86400000);\n}\n\nfunction prettyDate(iso) {\n  return parseISO(iso).toLocaleDateString('en-US', {\n    weekday: 'short',\n    month: 'short',\n    day: 'numeric',\n    year: 'numeric',\n  });\n}\n\n// The barcode on the pass is drawn by barcodeSvg(), which lives in barcode.js.\n\n// ---------- Talking to the server ----------\n\n// Sends a request and gives back { ok, status, data }. With a body it is a POST.\nasync function api(path, body) {\n  // Opened straight from a folder, with no server: local-server.js answers instead.\n  if (window.HOTEL_OFFLINE) return window.hotelOfflineApi(path, body);\n  const options = body\n    ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }\n    : { cache: 'no-store' };\n  const response = await fetch(path, options);\n  let data = null;\n  try {\n    data = await response.json();\n  } catch {\n    // An answer that is not JSON is treated as \"no data\".\n  }\n  return { ok: response.ok, status: response.status, data };\n}\n\n// ---------- This visitor's own bookings ----------\n// The server holds every booking. This browser only remembers the ones made\n// here, so \"Your bookings\" never shows another visitor's names.\n\nfunction loadMyBookings() {\n  try {\n    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));\n    return Array.isArray(saved) ? saved : [];\n  } catch {\n    return [];\n  }\n}\n\nfunction saveMyBookings() {\n  try {\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(myBookings));\n  } catch {\n    // Storage can be unavailable (private windows); booking still works.\n  }\n}\n\nlet myBookings = loadMyBookings();\n\n// Asks the hotel how each of this visitor's bookings is doing, so the list can\n// show \"Checked in\" or \"Checked out\", and drops bookings the hotel has removed.\nasync function syncMyBookings() {\n  if (!myBookings.length) return;\n  try {\n    const { ok, data } = await api('/api/bookings/status', {\n      bookings: myBookings.map((booking) => ({ ref: booking.ref, token: booking.cancelToken })),\n    });\n    if (!ok || !data || !data.statuses) return;\n\n    const before = JSON.stringify(myBookings);\n    myBookings = myBookings\n      .filter((booking) => data.statuses[booking.ref] !== 'gone')\n      .map((booking) => ({ ...booking, status: data.statuses[booking.ref] || booking.status }));\n\n    if (JSON.stringify(myBookings) !== before) {\n      saveMyBookings();\n      renderBookings();\n    }\n  } catch {\n    // Offline: keep showing what we have.\n  }\n}\n\n// ---------- Rooms ----------\n\nlet rooms = [];\nlet roomsState = 'loading'; // 'loading', 'ready' or 'error'\nlet lastRoomsJSON = '';\n\nfunction availableRooms() {\n  return rooms.filter((room) => !room.booked);\n}\n\n// Asks the server which rooms exist and which are booked.\nasync function refreshRooms() {\n  try {\n    const { ok, data } = await api('/api/rooms');\n    if (!ok || !data || !Array.isArray(data.rooms)) throw new Error('Unexpected answer');\n    rooms = data.rooms;\n    roomsState = 'ready';\n  } catch {\n    // Keep showing the last known rooms if a later refresh fails.\n    if (roomsState !== 'ready') roomsState = 'error';\n  }\n\n  // Only redraw when something actually changed.\n  const snapshot = roomsState + JSON.stringify(rooms);\n  if (snapshot !== lastRoomsJSON) {\n    lastRoomsJSON = snapshot;\n    renderRooms();\n  }\n}\n\nfunction renderRooms() {\n  const grid = $('room-grid');\n  grid.replaceChildren();\n\n  if (roomsState === 'loading') {\n    grid.append(el('p', 'empty-note', 'Loading rooms\u2026'));\n    return;\n  }\n\n  if (roomsState === 'error') {\n    grid.append(el('p', 'empty-note', 'We could not load the rooms right now. Please try again in a moment.'));\n    return;\n  }\n\n  const available = availableRooms();\n  if (!available.length) {\n    grid.append(el('p', 'empty-note', 'All of our rooms are booked right now. Please check back soon.'));\n    return;\n  }\n\n  for (const room of available) {\n    const card = el('article', `room-card tier-${room.id}`);\n\n    const art = el('div', 'room-art');\n    art.append(\n      el('span', 'room-number', String(room.id)),\n      el('span', 'room-stars', '\u2605'.repeat(room.stars)),\n    );\n    art.setAttribute('aria-hidden', 'true');\n\n    const body = el('div', 'room-body');\n    const features = el('ul', 'room-features');\n    for (const feature of room.features) features.append(el('li', '', feature));\n\n    const foot = el('div', 'room-foot');\n    const price = el('p', 'room-price');\n    price.append(el('strong', '', money.format(room.price)), el('span', '', 'per person, per day'));\n\n    const button = el('button', 'btn', 'Book');\n    button.type = 'button';\n    button.setAttribute('aria-label', `Book ${room.name}`);\n    button.addEventListener('click', () => openBooking(room.id));\n\n    foot.append(price, button);\n    body.append(\n      el('span', 'room-tier', room.tier),\n      el('h3', '', room.name),\n      el('p', 'room-desc', room.desc),\n      features,\n      foot,\n    );\n    card.append(art, body);\n    grid.append(card);\n  }\n}\n\n// ---------- Booking form ----------\n\nconst dialog = $('booking-dialog');\nconst form = $('booking-form');\nconst confirmation = $('booking-confirmation');\nconst roomSelect = $('room-select');\nconst checkIn = $('check-in');\nconst checkOut = $('check-out');\nconst nameFields = $('name-fields');\nconst formError = $('form-error');\nconst submitButton = form.querySelector('button[type=\"submit\"]');\n\nlet peopleCount = 1;\n\nfunction fillRoomSelect() {\n  const previous = roomSelect.value;\n  roomSelect.replaceChildren();\n  for (const room of availableRooms()) {\n    const option = el('option', '', `${room.name} \u00b7 ${room.tier} \u00b7 ${money.format(room.price)} per person, per day`);\n    option.value = room.id;\n    roomSelect.append(option);\n  }\n  if ([...roomSelect.options].some((option) => option.value === previous)) roomSelect.value = previous;\n}\n\nfunction selectedRoom() {\n  return rooms.find((room) => room.id === Number(roomSelect.value));\n}\n\nfunction stayDays() {\n  if (!checkIn.value || !checkOut.value) return 0;\n  return Math.max(0, daysBetween(checkIn.value, checkOut.value));\n}\n\n// One name box per person. Names already typed are kept when the count changes.\nfunction renderNameFields() {\n  const typed = [...nameFields.querySelectorAll('input')].map((input) => input.value);\n  nameFields.replaceChildren();\n\n  for (let i = 0; i < peopleCount; i += 1) {\n    const input = el('input');\n    input.type = 'text';\n    input.name = `guest-${i + 1}`;\n    input.placeholder = `Person ${i + 1} full name`;\n    input.setAttribute('aria-label', `Person ${i + 1} full name`);\n    input.autocomplete = 'off';\n    input.maxLength = 60;\n    input.value = typed[i] || '';\n    input.addEventListener('input', () => input.classList.remove('invalid'));\n    nameFields.append(input);\n  }\n}\n\nfunction setPeople(count) {\n  peopleCount = Math.min(MAX_PEOPLE, Math.max(1, count));\n  $('people-count').textContent = peopleCount;\n  $('people-minus').disabled = peopleCount <= 1;\n  $('people-plus').disabled = peopleCount >= MAX_PEOPLE;\n  renderNameFields();\n  updatePrice();\n}\n\nfunction updatePrice() {\n  const room = selectedRoom();\n  const days = stayDays();\n\n  if (!room) {\n    $('price-line').textContent = 'No rooms are available right now';\n    $('price-total').textContent = money.format(0);\n    return;\n  }\n\n  $('price-line').textContent = days\n    ? `${money.format(room.price)} \u00d7 ${plural(peopleCount, 'person')} \u00d7 ${plural(days, 'day')}`\n    : 'Choose your check-in and check-out dates';\n  $('price-total').textContent = money.format(room.price * peopleCount * days);\n}\n\nfunction syncDates() {\n  if (checkIn.value) {\n    const earliestOut = addDays(checkIn.value, 1);\n    checkOut.min = earliestOut;\n    if (!checkOut.value || checkOut.value < earliestOut) checkOut.value = earliestOut;\n  }\n  updatePrice();\n}\n\nfunction showError(message) {\n  formError.textContent = message;\n  formError.hidden = false;\n}\n\nfunction openBooking(roomId) {\n  const today = toISO(new Date());\n\n  form.hidden = false;\n  confirmation.hidden = true;\n  formError.hidden = true;\n\n  fillRoomSelect();\n  roomSelect.value = roomId;\n  checkIn.min = today;\n  checkIn.value = today;\n  checkOut.value = addDays(today, 1);\n  nameFields.replaceChildren();\n  setPeople(1);\n  syncDates();\n\n  dialog.showModal();\n}\n\nasync function handleSubmit(event) {\n  event.preventDefault();\n  if (submitButton.disabled) return;\n  formError.hidden = true;\n\n  const room = selectedRoom();\n  const days = stayDays();\n  const today = toISO(new Date());\n\n  if (!room || room.booked) return showError('Sorry, this room has just been booked. Please choose another room.');\n  if (!checkIn.value || !checkOut.value) return showError('Please choose your check-in and check-out dates.');\n  if (checkIn.value < today) return showError('Check-in cannot be in the past.');\n  if (days < 1) return showError('Check-out must be after check-in.');\n\n  const inputs = [...nameFields.querySelectorAll('input')];\n  const guests = inputs.map((input) => input.value.trim().replace(/\\s+/g, ' '));\n  const missing = inputs.filter((input, i) => !guests[i]);\n\n  inputs.forEach((input, i) => input.classList.toggle('invalid', !guests[i]));\n  if (missing.length) {\n    missing[0].focus();\n    return showError(\n      missing.length === 1\n        ? 'Please type the name of every person. 1 name is missing.'\n        : `Please type the name of every person. ${missing.length} names are missing.`,\n    );\n  }\n\n  submitButton.disabled = true;\n  submitButton.textContent = 'Booking\u2026';\n\n  try {\n    // The server checks everything again, works out the total and saves the booking.\n    const { ok, status, data } = await api('/api/bookings', {\n      roomId: room.id,\n      checkIn: checkIn.value,\n      checkOut: checkOut.value,\n      guests,\n    });\n\n    if (ok && data && data.booking) {\n      myBookings.unshift(data.booking);\n      saveMyBookings();\n      renderBookings();\n      showConfirmation(data.booking);\n      refreshRooms();\n    } else if (status === 409) {\n      // Someone else booked this room while the form was open.\n      await refreshRooms();\n      fillRoomSelect();\n      updatePrice();\n      showError('Sorry, this room has just been booked by someone else. Please choose another room.');\n    } else {\n      showError((data && data.error) || 'The booking could not be made. Please try again.');\n    }\n  } catch {\n    showError('We could not reach the hotel. Please check your connection and try again.');\n  } finally {\n    submitButton.disabled = false;\n    submitButton.textContent = 'Confirm booking';\n  }\n}\n\n// ---------- Confirmation (shown at the end) ----------\n\nfunction guestList(guests) {\n  const list = el('ol');\n  for (const guest of guests) list.append(el('li', '', guest));\n  return list;\n}\n\nfunction showConfirmation(booking, title = 'Booking confirmed') {\n  $('confirm-title').textContent = title;\n  $('confirm-ref').textContent = booking.ref;\n\n  // The pass: a barcode the guest shows at the front desk to collect the keys.\n  const barcode = booking.passCode ? barcodeSvg(booking.passCode) : null;\n  $('pass').hidden = !barcode;\n  if (barcode) {\n    $('pass-barcode').replaceChildren(barcode);\n    $('pass-code').textContent = prettyPassCode(booking.passCode);\n  }\n\n  const details = $('confirm-details');\n  details.replaceChildren();\n\n  const addRow = (label, value, className) => {\n    const dd = el('dd', className);\n    dd.append(value);\n    details.append(el('dt', '', label), dd);\n  };\n\n  addRow('Room', `${booking.roomName} \u00b7 ${booking.roomTier}`);\n  addRow('Check-in', prettyDate(booking.checkIn));\n  addRow('Check-out', prettyDate(booking.checkOut));\n  addRow('Length', plural(booking.days, 'day'));\n  addRow(booking.guests.length === 1 ? 'Guest' : `Guests (${booking.guests.length})`, guestList(booking.guests));\n  addRow(\n    'Price',\n    `${money.format(booking.pricePerPersonPerDay)} \u00d7 ${booking.guests.length} \u00d7 ${plural(booking.days, 'day')}`,\n  );\n  addRow('Total', money.format(booking.total), 'total');\n\n  form.hidden = true;\n  confirmation.hidden = false;\n  $('confirm-done').focus();\n}\n\n// ---------- \"Your bookings\" list ----------\n\nfunction renderBookings() {\n  const list = $('booking-list');\n  list.replaceChildren();\n\n  if (!myBookings.length) {\n    list.append(el('p', 'empty-note', 'No bookings yet. Pick a room above to make your first one.'));\n    return;\n  }\n\n  for (const booking of myBookings) {\n    const item = el('article', 'booking-item');\n\n    const main = el('div');\n    main.append(\n      el('h3', '', `${booking.roomName} \u00b7 ${booking.roomTier}`),\n      el(\n        'p',\n        'booking-meta',\n        `${prettyDate(booking.checkIn)} to ${prettyDate(booking.checkOut)} \u00b7 ${plural(booking.days, 'day')} \u00b7 Ref ${booking.ref}`,\n      ),\n      el('p', 'booking-guests', `Guests: ${booking.guests.join(', ')}`),\n    );\n\n    if (booking.status === 'checked_in') main.append(el('p', 'booking-state in', 'Checked in'));\n    if (booking.status === 'checked_out') main.append(el('p', 'booking-state out', 'Checked out'));\n\n    const side = el('div', 'booking-side');\n    const actions = el('div', 'booking-actions');\n    const problem = el('p', 'booking-problem');\n    problem.hidden = true;\n\n    if (booking.passCode && booking.status !== 'checked_out') {\n      const showPass = el('button', 'btn btn-small', 'Show pass');\n      showPass.type = 'button';\n      showPass.setAttribute('aria-label', `Show pass for ${booking.roomName}`);\n      showPass.addEventListener('click', () => {\n        showConfirmation(booking, 'Your pass');\n        if (!dialog.open) dialog.showModal();\n      });\n      actions.append(showPass);\n    }\n\n    const cancel = el('button', 'btn btn-ghost', 'Cancel booking');\n    cancel.type = 'button';\n\n    // Two clicks to cancel, so a booking is never removed by accident.\n    let armed = false;\n    let resetTimer = null;\n    cancel.addEventListener('click', async () => {\n      if (!armed) {\n        armed = true;\n        cancel.textContent = 'Click again to cancel';\n        resetTimer = setTimeout(() => {\n          armed = false;\n          cancel.textContent = 'Cancel booking';\n        }, 4000);\n        return;\n      }\n\n      clearTimeout(resetTimer);\n      cancel.disabled = true;\n      cancel.textContent = 'Cancelling\u2026';\n      problem.hidden = true;\n\n      let reason = 'We could not reach the hotel. Please try again.';\n      try {\n        const { ok, status, data } = await api(`/api/bookings/${encodeURIComponent(booking.ref)}/cancel`, {\n          token: booking.cancelToken,\n        });\n        // 404 means the hotel no longer has this booking, so it can be dropped here too.\n        if (!ok && status !== 404) {\n          reason = (data && data.error) || 'This booking could not be cancelled.';\n          throw new Error('Cancel was refused');\n        }\n\n        myBookings = myBookings.filter((saved) => saved.ref !== booking.ref);\n        saveMyBookings();\n        renderBookings();\n        refreshRooms();\n      } catch {\n        armed = false;\n        cancel.disabled = false;\n        cancel.textContent = 'Cancel booking';\n        problem.textContent = reason;\n        problem.hidden = false;\n        syncMyBookings(); // the booking may have been checked in meanwhile\n      }\n    });\n\n    if (booking.status === 'checked_out') {\n      // The stay is over. It can be cleared from this list.\n      const remove = el('button', 'btn btn-quiet btn-small', 'Remove from list');\n      remove.type = 'button';\n      remove.addEventListener('click', () => {\n        myBookings = myBookings.filter((saved) => saved.ref !== booking.ref);\n        saveMyBookings();\n        renderBookings();\n      });\n      actions.append(remove);\n    } else if (booking.status === 'checked_in') {\n      // A checked-in stay is ended at the front desk, not cancelled here.\n      problem.textContent = 'To leave early, ask the front desk to check you out.';\n      problem.classList.add('info');\n      problem.hidden = false;\n    } else {\n      actions.append(cancel);\n    }\n    side.append(el('p', 'booking-total', money.format(booking.total)), actions, problem);\n    item.append(main, side);\n    list.append(item);\n  }\n}\n\n// ---------- Wire everything up ----------\n\nrenderRooms();\nrenderBookings();\nrefreshRooms();\nsyncMyBookings();\n\n// Check again regularly, and whenever the visitor comes back to the tab,\n// so rooms booked by other people disappear without a reload.\nsetInterval(() => {\n  refreshRooms();\n  syncMyBookings();\n}, REFRESH_MS);\ndocument.addEventListener('visibilitychange', () => {\n  if (document.visibilityState === 'visible') {\n    refreshRooms();\n    syncMyBookings();\n  }\n});\n\nform.addEventListener('submit', handleSubmit);\nroomSelect.addEventListener('change', updatePrice);\ncheckIn.addEventListener('change', syncDates);\ncheckOut.addEventListener('change', updatePrice);\n$('people-minus').addEventListener('click', () => setPeople(peopleCount - 1));\n$('people-plus').addEventListener('click', () => setPeople(peopleCount + 1));\n$('dialog-close').addEventListener('click', () => dialog.close());\n$('confirm-done').addEventListener('click', () => {\n  dialog.close();\n  $('bookings').scrollIntoView({ behavior: 'smooth' });\n});\n\n// Clicking the dark area outside the dialog closes it.\ndialog.addEventListener('click', (event) => {\n  if (event.target === dialog) dialog.close();\n});\n", "desk.js": "// Front desk page.\n// Scanning a guest's pass checks them in. The room board underneath then\n// shows that room as occupied: somebody is staying in it right now.\n// A barcode scanner types the code and presses Enter, which submits the form.\n\n// How long the \"Checking pass\" step is shown, so the check is never a blink.\nconst CHECK_TIME_MS = 2000;\n// How often the room board refreshes by itself.\nconst BOARD_REFRESH_MS = 10000;\n// Where a scan's outcome is kept for the check-in page (this tab only).\nconst SCAN_STORAGE_KEY = 'deskScan';\nconst PENDING_CODE_KEY = 'deskPendingCode';\nconst CHECKIN_PAGE = '?page=checkin';\n\nconst $ = (id) => document.getElementById(id);\nconst form = $('desk-form');\nconst codeInput = $('desk-code');\nconst checkButton = $('desk-check');\nconst result = $('desk-result');\nconst board = $('desk-board');\n\nfunction el(tag, className, text) {\n  const node = document.createElement(tag);\n  if (className) node.className = className;\n  if (text !== undefined) node.textContent = text;\n  return node;\n}\n\nconst wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\n// Sends a request and gives back { ok, status, data }. With a body it is a POST.\nasync function api(path, body) {\n  // Opened straight from a folder, with no server: local-server.js answers instead.\n  if (window.HOTEL_OFFLINE) return window.hotelOfflineApi(path, body);\n  const options = body\n    ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }\n    : { cache: 'no-store' };\n  const response = await fetch(path, options);\n  let data = null;\n  try {\n    data = await response.json();\n  } catch {\n    // An answer that is not JSON is treated as \"no data\".\n  }\n  return { ok: response.ok, status: response.status, data };\n}\n\nfunction prettyDate(iso) {\n  const [y, m, d] = iso.split('-').map(Number);\n  return new Date(y, m - 1, d).toLocaleDateString('en-US', {\n    weekday: 'short',\n    month: 'short',\n    day: 'numeric',\n    year: 'numeric',\n  });\n}\n\nfunction prettyTime(iso) {\n  return new Date(iso).toLocaleString('en-US', {\n    month: 'short',\n    day: 'numeric',\n    hour: 'numeric',\n    minute: '2-digit',\n  });\n}\n\nfunction guestCount(count) {\n  return `${count} ${count === 1 ? 'guest' : 'guests'}`;\n}\n\n// ---------- Room board: what is happening in every room right now ----------\n\nlet lastBoardJSON = '';\n\nfunction renderBoard(rooms) {\n  board.replaceChildren();\n\n  for (const room of rooms) {\n    const tile = el('article', `board-room ${room.status}`);\n    tile.append(el('h3', '', room.name), el('span', 'board-tier', room.tier));\n\n    if (room.status === 'occupied') {\n      tile.append(\n        el('p', 'board-status', 'Occupied'),\n        el('p', 'board-note', `${guestCount(room.guestCount)} staying here now`),\n        el('p', 'board-note', `Checked in ${prettyTime(room.checkedInAt)}`),\n        el('p', 'board-note', `Leaves ${prettyDate(room.checkOut)}`),\n        el('p', 'board-note', 'To check out, scan the pass again'),\n      );\n    } else if (room.status === 'booked') {\n      tile.append(\n        el('p', 'board-status', 'Booked'),\n        el('p', 'board-note', `${guestCount(room.guestCount)}, not checked in yet`),\n        el('p', 'board-note', `${prettyDate(room.checkIn)} to ${prettyDate(room.checkOut)}`),\n        el('p', 'board-note', 'Waiting for the pass to be scanned'),\n      );\n    } else {\n      tile.append(el('p', 'board-status', 'Free'), el('p', 'board-note', 'Nobody has this room'));\n    }\n\n    board.append(tile);\n  }\n}\n\nasync function refreshBoard() {\n  try {\n    const { ok, data } = await api('/api/desk/rooms');\n    if (!ok || !data || !Array.isArray(data.rooms)) throw new Error('Unexpected answer');\n    const snapshot = JSON.stringify(data.rooms);\n    if (snapshot !== lastBoardJSON) {\n      lastBoardJSON = snapshot;\n      renderBoard(data.rooms);\n    }\n  } catch {\n    if (!lastBoardJSON) {\n      board.replaceChildren(el('p', 'empty-note', 'The room list could not be loaded. It will try again shortly.'));\n    }\n  }\n}\n\n// ---------- Scanning a pass ----------\n\nfunction nextGuest() {\n  result.replaceChildren();\n  codeInput.value = '';\n  codeInput.focus();\n}\n\n// A coloured card with a headline. Used for a pass that is not recognised,\n// and for problems; a recognised pass opens the check-in page instead.\nfunction showCard(kind, headline, detail) {\n  const card = el('div', 'desk-card');\n  const banner = el('div', `desk-banner ${kind}`);\n  banner.append(el('strong', '', headline));\n  if (detail) banner.append(el('span', '', detail));\n\n  const body = el('div', 'desk-body');\n  const buttons = el('div', 'desk-buttons');\n  const next = el('button', 'btn btn-quiet', 'Next guest');\n  next.type = 'button';\n  next.addEventListener('click', nextGuest);\n  buttons.append(next);\n  body.append(buttons);\n\n  card.append(banner, body);\n  result.replaceChildren(card);\n}\n\n// What to tell the desk about a pass that was recognised.\nfunction describeScan(answer) {\n  const booking = answer.booking;\n\n  if (answer.result === 'checked_in') {\n    return { kind: 'good', headline: 'Checked in', detail: `Give the guest the keys to ${booking.roomName}.` };\n  }\n  if (answer.result === 'already') {\n    return {\n      kind: 'warn',\n      headline: 'Already checked in',\n      detail: `This pass was used on ${prettyTime(booking.checkedInAt)}. Do not give a second set of keys.`,\n    };\n  }\n  if (answer.result === 'checked_out') {\n    return {\n      kind: 'bad',\n      headline: 'Checked out',\n      detail: `This guest checked out on ${prettyTime(booking.checkedOutAt)}. The pass is no longer valid.`,\n    };\n  }\n  if (answer.result === 'early') {\n    return {\n      kind: 'warn',\n      headline: 'Too early',\n      detail: `This stay starts on ${prettyDate(booking.checkIn)}. Not checked in.`,\n    };\n  }\n  return {\n    kind: 'bad',\n    headline: 'This stay has ended',\n    detail: `Check-out was ${prettyDate(booking.checkOut)}. Not checked in.`,\n  };\n}\n\n// A recognised pass opens the next page (the check-in page), which shows what\n// happened. The outcome (and the pass code, which checking out needs) is handed\n// over through this tab's own storage, so it never appears in the address bar.\nfunction openCheckinPage(answer, code) {\n  const summary = { ...describeScan(answer), result: answer.result, booking: answer.booking, code };\n  try {\n    sessionStorage.setItem(SCAN_STORAGE_KEY, JSON.stringify(summary));\n  } catch {\n    // Without storage the next page has nothing to show, so show it here.\n    return showCard(summary.kind, summary.headline, summary.detail);\n  }\n  window.location.assign(CHECKIN_PAGE);\n}\n\nform.addEventListener('submit', async (event) => {\n  event.preventDefault();\n  const code = codeInput.value.trim();\n  if (!code || checkButton.disabled) return codeInput.focus();\n\n  checkButton.disabled = true;\n  const checking = el('div', 'desk-checking');\n  checking.append(el('span', 'spinner'), el('span', '', 'Checking pass\u2026'));\n  result.replaceChildren(checking);\n\n  try {\n    const [answer] = await Promise.all([api('/api/desk/scan', { code }), wait(CHECK_TIME_MS)]);\n    if (answer.ok && answer.data && answer.data.booking) {\n      openCheckinPage(answer.data, code);\n    } else if (answer.status === 404) {\n      showCard('bad', 'Not a valid pass', 'No booking matches this code. Check it and try again.');\n    } else {\n      showCard('bad', 'Something went wrong', (answer.data && answer.data.error) || 'Please try again.');\n    }\n  } catch {\n    showCard('bad', 'No connection', 'We could not reach the hotel server. Please try again.');\n  } finally {\n    checkButton.disabled = false;\n    codeInput.select();\n    refreshBoard();\n  }\n});\n\n// ---------- Scanning with a camera ----------\n// Works with a laptop webcam or a phone camera. When a pass is read, the code\n// is filled in and checked exactly as if it had been scanned or typed.\n\nconst cameraStart = $('camera-start');\nconst cameraStop = $('camera-stop');\nconst cameraPanel = $('camera-panel');\nconst cameraVideo = $('camera-video');\nconst cameraError = $('camera-error');\n\n// A pass code is 12 characters from the hotel's own alphabet. Anything else\n// the camera happens to see (a cereal box, a book) is ignored.\nconst PASS_FORMAT = /^[A-HJ-NP-Z2-9]{12}$/;\nconst CAMERA_SCAN_EVERY_MS = 120;\nconst CAMERA_LINES = 24; // how many lines across each frame are tried\n\nlet cameraStream = null;\nlet cameraTimer = null;\nlet nativeDetector = null; // the browser's own barcode reader, when it has one\n\nconst frameCanvas = document.createElement('canvas');\nconst frameContext = frameCanvas.getContext('2d', { willReadFrequently: true });\n\nfunction showCameraError(message) {\n  cameraError.textContent = message;\n  cameraError.hidden = false;\n}\n\n// Tries to read a pass from the current camera frame without the browser's help.\nfunction readPassFromFrame(source, sourceWidth, sourceHeight) {\n  const width = Math.min(sourceWidth, 1280);\n  frameCanvas.width = width;\n  frameCanvas.height = CAMERA_LINES;\n\n  // Squash thin horizontal bands of the picture into single lines of pixels.\n  // Averaging a band smooths out camera noise.\n  const band = Math.max(2, sourceHeight * 0.012);\n  for (let line = 0; line < CAMERA_LINES; line += 1) {\n    const y = sourceHeight * (0.15 + (0.7 * (line + 0.5)) / CAMERA_LINES);\n    frameContext.drawImage(source, 0, y - band / 2, sourceWidth, band, 0, line, width, 1);\n  }\n\n  const pixels = frameContext.getImageData(0, 0, width, CAMERA_LINES).data;\n  const forward = new Uint8Array(width);\n  const backward = new Uint8Array(width);\n\n  for (let line = 0; line < CAMERA_LINES; line += 1) {\n    for (let x = 0; x < width; x += 1) {\n      const i = (line * width + x) * 4;\n      const brightness = (pixels[i] * 299 + pixels[i + 1] * 587 + pixels[i + 2] * 114) / 1000;\n      forward[x] = brightness;\n      backward[width - 1 - x] = brightness; // in case the pass is upside down\n    }\n    const text = decodeCode128Row(forward) || decodeCode128Row(backward);\n    if (text && PASS_FORMAT.test(text)) return text;\n  }\n  return null;\n}\n\nasync function scanCameraFrame() {\n  if (!cameraStream) return;\n  let code = null;\n\n  try {\n    if (cameraVideo.readyState >= 2 && cameraVideo.videoWidth) {\n      if (nativeDetector) {\n        const found = await nativeDetector.detect(cameraVideo);\n        code = found.map((item) => item.rawValue).find((value) => PASS_FORMAT.test(value)) || null;\n      }\n      if (!code) code = readPassFromFrame(cameraVideo, cameraVideo.videoWidth, cameraVideo.videoHeight);\n    }\n  } catch {\n    // A frame that cannot be read is skipped; the next one is tried.\n  }\n\n  if (!cameraStream) return; // the camera was stopped while this frame was being read\n  if (code) {\n    stopCamera();\n    codeInput.value = code;\n    form.requestSubmit();\n    return;\n  }\n  cameraTimer = setTimeout(scanCameraFrame, CAMERA_SCAN_EVERY_MS);\n}\n\nfunction stopCamera() {\n  clearTimeout(cameraTimer);\n  if (cameraStream) cameraStream.getTracks().forEach((track) => track.stop());\n  cameraStream = null;\n  cameraVideo.srcObject = null;\n  cameraPanel.hidden = true;\n  cameraStart.hidden = false;\n}\n\nasync function startCamera() {\n  cameraError.hidden = true;\n\n  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {\n    return showCameraError(\n      window.isSecureContext\n        ? 'This browser cannot use the camera. Type the code under the barcode instead.'\n        : 'Browsers only allow the camera on a secure (https) address, or on this computer at localhost. Type the code under the barcode instead.',\n    );\n  }\n\n  cameraStart.disabled = true;\n  try {\n    // \"environment\" asks a phone for its back camera. A laptop just uses its webcam.\n    cameraStream = await navigator.mediaDevices.getUserMedia({\n      audio: false,\n      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },\n    });\n  } catch (error) {\n    cameraStart.disabled = false;\n    if (error && (error.name === 'NotAllowedError' || error.name === 'SecurityError')) {\n      return showCameraError('The camera was not allowed. Allow the camera for this page in your browser, or type the code instead.');\n    }\n    if (error && (error.name === 'NotFoundError' || error.name === 'OverconstrainedError')) {\n      return showCameraError('No camera was found on this device. Type the code under the barcode instead.');\n    }\n    return showCameraError('The camera could not be started. Close other apps using it, or type the code instead.');\n  }\n  cameraStart.disabled = false;\n\n  cameraVideo.srcObject = cameraStream;\n  cameraPanel.hidden = false;\n  cameraStart.hidden = true;\n  try {\n    await cameraVideo.play();\n  } catch {\n    // Some browsers start playing by themselves once the stream is attached.\n  }\n\n  // Use the browser's built-in barcode reader when there is one. Our own\n  // reader is always tried as well, so every browser with a camera works.\n  nativeDetector = null;\n  if (window.BarcodeDetector) {\n    try {\n      const formats = await window.BarcodeDetector.getSupportedFormats();\n      if (formats.includes('code_128')) nativeDetector = new window.BarcodeDetector({ formats: ['code_128'] });\n    } catch {\n      nativeDetector = null;\n    }\n  }\n\n  scanCameraFrame();\n}\n\ncameraStart.addEventListener('click', startCamera);\ncameraStop.addEventListener('click', stopCamera);\n// Never leave the camera running in the background.\nwindow.addEventListener('pagehide', stopCamera);\ndocument.addEventListener('visibilitychange', () => {\n  if (document.visibilityState === 'hidden') stopCamera();\n});\n\n// ---------- Start ----------\n\nrefreshBoard();\nsetInterval(refreshBoard, BOARD_REFRESH_MS);\n\n// A pass scanned while the check-in page was still open is checked straight away.\ntry {\n  const pending = sessionStorage.getItem(PENDING_CODE_KEY);\n  if (pending) {\n    sessionStorage.removeItem(PENDING_CODE_KEY);\n    codeInput.value = pending;\n    form.requestSubmit();\n  }\n} catch {\n  // No storage: staff scan the pass again.\n}\ndocument.addEventListener('visibilitychange', () => {\n  if (document.visibilityState === 'visible') refreshBoard();\n});\n", "checkin.js": "// The page that opens after a pass is scanned at the front desk.\n// The desk page saves the outcome of the scan for this tab, and this page shows it.\n// When the pass belongs to a guest who is staying now, this page can also\n// check them out, which frees their room.\n\nconst SCAN_STORAGE_KEY = 'deskScan';\nconst PENDING_CODE_KEY = 'deskPendingCode';\nconst DESK_PAGE = '?page=desk';\n\nconst resultBox = document.getElementById('checkin-result');\n\nfunction el(tag, className, text) {\n  const node = document.createElement(tag);\n  if (className) node.className = className;\n  if (text !== undefined) node.textContent = text;\n  return node;\n}\n\nfunction prettyDate(iso) {\n  const [y, m, d] = iso.split('-').map(Number);\n  return new Date(y, m - 1, d).toLocaleDateString('en-US', {\n    weekday: 'short',\n    month: 'short',\n    day: 'numeric',\n    year: 'numeric',\n  });\n}\n\nfunction prettyTime(iso) {\n  return new Date(iso).toLocaleString('en-US', {\n    month: 'short',\n    day: 'numeric',\n    hour: 'numeric',\n    minute: '2-digit',\n  });\n}\n\nasync function api(path, body) {\n  // Opened straight from a folder, with no server: local-server.js answers instead.\n  if (window.HOTEL_OFFLINE) return window.hotelOfflineApi(path, body);\n  const response = await fetch(path, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(body),\n  });\n  let data = null;\n  try {\n    data = await response.json();\n  } catch {\n    // An answer that is not JSON is treated as \"no data\".\n  }\n  return { ok: response.ok, status: response.status, data };\n}\n\nfunction loadScan() {\n  try {\n    const scan = JSON.parse(sessionStorage.getItem(SCAN_STORAGE_KEY));\n    return scan && scan.headline && scan.booking ? scan : null;\n  } catch {\n    return null;\n  }\n}\n\nfunction saveScan(scan) {\n  try {\n    sessionStorage.setItem(SCAN_STORAGE_KEY, JSON.stringify(scan));\n  } catch {\n    // The page still shows the right thing; only a reload would lose it.\n  }\n}\n\nfunction backToDesk() {\n  try {\n    sessionStorage.removeItem(SCAN_STORAGE_KEY);\n  } catch {\n    // Nothing to clear.\n  }\n  window.location.assign(DESK_PAGE);\n}\n\n// Checks the guest out. Two clicks, so a room is never freed by accident.\nfunction checkOutButton(scan, problem) {\n  const button = el('button', 'btn btn-ghost', 'Check out guest');\n  button.type = 'button';\n\n  let armed = false;\n  let resetTimer = null;\n  button.addEventListener('click', async () => {\n    if (!armed) {\n      armed = true;\n      button.textContent = 'Click again to check out';\n      resetTimer = setTimeout(() => {\n        armed = false;\n        button.textContent = 'Check out guest';\n      }, 4000);\n      return;\n    }\n\n    clearTimeout(resetTimer);\n    button.disabled = true;\n    button.textContent = 'Checking out\u2026';\n    problem.hidden = true;\n\n    let reason = 'We could not reach the hotel server. Please try again.';\n    try {\n      const { ok, data } = await api('/api/desk/checkout', { code: scan.code });\n      if (!ok || !data || !data.booking) {\n        reason = (data && data.error) || 'The guest could not be checked out.';\n        throw new Error('Check-out was refused');\n      }\n      const done = {\n        kind: 'good',\n        headline: 'Checked out',\n        detail: `${data.booking.roomName} is free again. Collect the keys from the guest.`,\n        result: 'checked_out',\n        booking: data.booking,\n        code: scan.code,\n      };\n      saveScan(done);\n      render(done);\n    } catch {\n      armed = false;\n      button.disabled = false;\n      button.textContent = 'Check out guest';\n      problem.textContent = reason;\n      problem.hidden = false;\n    }\n  });\n  return button;\n}\n\nfunction render(scan) {\n  const booking = scan.booking;\n  const card = el('div', 'desk-card');\n\n  const banner = el('div', `desk-banner ${scan.kind}`);\n  banner.append(el('strong', '', scan.headline));\n  if (scan.detail) banner.append(el('span', '', scan.detail));\n\n  const body = el('div', 'desk-body');\n  const details = el('dl', 'confirm-details');\n  const addRow = (label, value) => {\n    const dd = el('dd');\n    dd.append(value);\n    details.append(el('dt', '', label), dd);\n  };\n  const guests = el('ol');\n  for (const guest of booking.guests) guests.append(el('li', '', guest));\n\n  addRow('Room', `${booking.roomName} \u00b7 ${booking.roomTier}`);\n  addRow('Check-in', prettyDate(booking.checkIn));\n  addRow('Check-out', prettyDate(booking.checkOut));\n  addRow(`Guests (${booking.guests.length})`, guests);\n  addRow('Reference', booking.ref);\n  if (booking.checkedInAt) addRow('Checked in', prettyTime(booking.checkedInAt));\n  if (booking.checkedOutAt) addRow('Checked out', prettyTime(booking.checkedOutAt));\n\n  const problem = el('p', 'form-error');\n  problem.hidden = true;\n\n  const buttons = el('div', 'desk-buttons');\n  const next = el('button', 'btn', 'Scan next guest');\n  next.type = 'button';\n  next.addEventListener('click', backToDesk);\n  buttons.append(next);\n\n  // A guest who is staying now can be checked out. This is offered when their\n  // pass is scanned again, not straight after check-in.\n  const staying = booking.checkedInAt && !booking.checkedOutAt;\n  if (staying && scan.result === 'already' && scan.code) buttons.append(checkOutButton(scan, problem));\n\n  body.append(details, problem, buttons);\n  card.append(banner, body);\n  resultBox.replaceChildren(card);\n  next.focus();\n}\n\n// A handheld scanner types the code and presses Enter. If the next guest's pass\n// is scanned while this page is still open, hand the code to the desk page.\nlet typed = '';\ndocument.addEventListener('keydown', (event) => {\n  if (event.key === 'Enter') {\n    if (typed.length >= 6) {\n      event.preventDefault();\n      try {\n        sessionStorage.setItem(PENDING_CODE_KEY, typed);\n      } catch {\n        // The desk page will simply open without a code.\n      }\n      backToDesk();\n    }\n    typed = '';\n  } else if (event.key.length === 1 && /[A-Za-z0-9-]/.test(event.key) && !event.metaKey && !event.ctrlKey) {\n    typed = (typed + event.key).slice(-40);\n  }\n});\n\nconst scan = loadScan();\nif (scan) {\n  render(scan);\n} else {\n  // Opened directly, with no scan to show.\n  window.location.replace(DESK_PAGE);\n}\n"}};
+
+  // Tells local-server.js to do the server's job inside the browser.
+  window.HOTEL_SINGLE_FILE = true;
+
+  // Which page to show: the guest page, unless the address ends in ?page=desk
+  // or ?page=checkin.
+  var wanted = new URLSearchParams(window.location.search).get('page');
+  var page = Object.prototype.hasOwnProperty.call(SITE.pages, wanted) ? SITE.pages[wanted] : SITE.pages.guest;
+
+  document.title = page.title;
+  document.body.innerHTML = page.body;
+
+  // Run that page's scripts, in order, now that its content is in place.
+  page.scripts.forEach(function (name) {
+    var script = document.createElement('script');
+    script.textContent = SITE.scripts[name] + '\n//# sourceURL=' + name;
+    document.body.appendChild(script);
+  });
+
+  var first = document.querySelector('[autofocus]');
+  if (first) first.focus();
+})();
+</script>
+</body>
+</html>
